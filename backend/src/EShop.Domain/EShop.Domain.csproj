@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>EShop.Domain</RootNamespace>
+    <AssemblyName>EShop.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

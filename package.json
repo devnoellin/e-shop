@@ -1,0 +1,28 @@
+{
+  "name": "e-shop",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "description": "e-shop｜日式無印質感全端電商平台（Vue 3 扁平模組 + .NET 10 垂直 DDD + PostgreSQL）",
+  "scripts": {
+    "prepare": "git config core.hooksPath .husky",
+    "verify": "node scripts/verify-all.mjs",
+    "verify:frontend": "node scripts/verify-all.mjs --frontend-only",
+    "verify:backend": "node scripts/verify-all.mjs --backend-only",
+    "verify:i18n": "node scripts/verify-i18n-sync.mjs",
+    "verify:guardrails": "node scripts/verify-guardrails.mjs",
+    "verify:commit": "node scripts/verify-commit-msg.mjs",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:frontend:mock": "npm --prefix frontend run dev:mock",
+    "dev:frontend:preview": "npm --prefix frontend run dev:preview",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:frontend:preview": "npm --prefix frontend run build:preview",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "type-check:frontend": "npm --prefix frontend run type-check",
+    "test:frontend:unit": "npm --prefix frontend run test:unit",
+    "build:backend": "dotnet build backend/EShop.sln",
+    "test:backend": "dotnet test backend/EShop.sln"
+  }
+}
