@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+set -e
+
+node scripts/verify-i18n-sync.mjs
+node scripts/verify-guardrails.mjs
+
+if [ -d "frontend/node_modules" ]; then
+  STAGED_FRONTEND=$(git diff --cached --name-only --diff-filter=ACM | grep '^frontend/.*\.\(ts\|tsx\|vue\|js\|css\)$' || true)
+  if [ -n "$STAGED_FRONTEND" ]; then
+    npm --prefix frontend run lint
+    npm --prefix frontend run type-check
+  fi
+fi
+
+if command -v dotnet >/dev/null 2>&1; then
+  STAGED_BACKEND=$(git diff --cached --name-only --diff-filter=ACM | grep '^backend/.*\.\(cs\|csproj\)$' || true)
+  if [ -n "$STAGED_BACKEND" ]; then
+    dotnet build backend/EShop.sln --nologo -v quiet
+  fi
+fi
